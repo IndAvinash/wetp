@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+# WETP - Women-Centric Equity and Transparency Platform
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A comprehensive SaaS platform designed to support women's empowerment by embedding fairness and transparency directly into how institutions operate. WETP provides data-driven, accountability-focused solutions for both private and government agencies.
 
-## Available Scripts
+## 🎯 Platform Overview
 
-In the project directory, you can run:
+WETP stands on three interconnected modules:
 
-### `npm start`
+1. **Transparency & Accountability in Workplace** - Monitor pay gaps, promotion patterns, and detect bias in evaluations
+2. **Women's Growth, Safety & Support** - Safe route mapping, anonymous reporting, and growth tracking
+3. **Government & Public Transparency Dashboard** - Track fund allocation, scheme utilization, and ensure public accountability
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🚀 Getting Started
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+### Prerequisites
 
-### `npm test`
+- Node.js (v14 or higher)
+- npm or yarn
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Installation
 
-### `npm run build`
+1. Navigate to the project directory:
+```bash
+cd wetp
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+2. Install dependencies:
+```bash
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+3. Start the development server:
+```bash
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app will open at [http://localhost:3000](http://localhost:3000)
 
-### `npm run eject`
+## 📁 Project Structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+wetp/
+├── public/          # Static files
+├── src/
+│   ├── components/  # Reusable components
+│   │   ├── Layout.js
+│   │   ├── Layout.css
+│   │   ├── Navbar.js
+│   │   └── Navbar.css
+│   ├── pages/       # Page components
+│   │   ├── Dashboard.js
+│   │   ├── Dashboard.css
+│   │   ├── WorkplaceTransparency.js
+│   │   ├── WorkplaceTransparency.css
+│   │   ├── SafetySupport.js
+│   │   ├── SafetySupport.css
+│   │   ├── GovernmentTransparency.js
+│   │   └── GovernmentTransparency.css
+│   ├── App.js       # Main app component with routing
+│   ├── App.css      # Global app styles
+│   └── index.js     # Entry point
+└── package.json
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🛠️ Tech Stack
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- **Frontend Framework**: React 19.2.3
+- **Routing**: React Router DOM 6.20.0
+- **Charts**: Recharts 2.10.3
+- **Styling**: CSS3 with modern gradients and animations
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## ✨ Features
 
-## Learn More
+### Workplace Transparency Module
+- Pay gap analysis by department
+- Promotion pattern tracking
+- AI-driven bias detection
+- Evaluation score distribution
+- Contest decision functionality
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Safety & Support Module
+- Campus safety route finder
+- Anonymous safety reporting
+- Support resources (counseling, legal, emergency)
+- Leadership participation tracking
+- Growth metrics monitoring
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Government Transparency Module
+- Real-time fund allocation tracking
+- Scheme utilization monitoring
+- Tamper-proof audit trails
+- Public access dashboards
+- RTI request submission
 
-### Code Splitting
+## 🎨 Design Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- Modern, responsive UI with gradient themes
+- Smooth animations and transitions
+- Mobile-friendly design
+- Accessible color schemes
+- Interactive data visualizations
 
-### Analyzing the Bundle Size
+## 📊 Data Visualization
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+The platform uses Recharts for:
+- Bar charts (pay gaps, fund allocation)
+- Line charts (trends over time)
+- Pie charts (distribution analysis)
+- Custom progress bars and indicators
 
-### Making a Progressive Web App
+## 🔒 Privacy & Security
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Anonymous reporting system
+- Anonymized data display
+- Secure data handling (ready for backend integration)
+- Role-based access control (ready for implementation)
 
-### Advanced Configuration
+## 🚧 Next Steps
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+To connect to a backend:
 
-### Deployment
+1. Update API endpoints in each page component
+2. Replace sample data with API calls
+3. Implement authentication and authorization
+4. Add real-time data updates
+5. Integrate with mapping services for route finding
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+## 📝 Available Scripts
 
-### `npm run build` fails to minify
+- `npm start` - Runs the app in development mode
+- `npm test` - Launches the test runner
+- `npm run build` - Builds the app for production
+- `npm run eject` - Ejects from Create React App (one-way operation)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## 🤝 Contributing
+
+This is a frontend implementation of the WETP platform. Backend integration and API connections are ready to be implemented.
+
+## 📄 License
+
+This project is part of the WETP initiative for women's empowerment and transparency.
+
+---
+
+**Built with ❤️ for Women's Empowerment**

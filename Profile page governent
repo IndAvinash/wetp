@@ -1,0 +1,208 @@
+# ✅ 1. Backend (Django) — Add Government Model
+
+Go to:
+
+```
+backend/accounts/models.py
+```
+
+### 🔧 Add a new model:
+
+```python
+from django.db import models
+
+class GovernmentProfile(models.Model):
+    name = models.CharField(max_length=100)
+    date_of_birth = models.DateField()
+    adhaar_number = models.CharField(max_length=12)
+    current_residence = models.CharField(max_length=200)
+    occupational_status = models.CharField(max_length=100)
+
+    def __str__(self):
+        return self.name
+```
+
+---
+
+### 🔧 Run migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+---
+
+### 🔧 Serializer
+
+Go to:
+
+```
+backend/accounts/serializers.py
+```
+
+```python
+from .models import GovernmentProfile
+
+class GovernmentProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = GovernmentProfile
+        fields = '__all__'
+```
+
+---
+
+### 🔧 Views
+
+Go to:
+
+```
+backend/accounts/views.py
+```
+
+```python
+from .models import GovernmentProfile
+from .serializers import GovernmentProfileSerializer
+
+class GovernmentProfileViewSet(viewsets.ModelViewSet):
+    queryset = GovernmentProfile.objects.all()
+    serializer_class = GovernmentProfileSerializer
+```
+
+---
+
+### 🔧 URLs
+
+Go to:
+
+```
+backend/accounts/urls.py
+```
+
+```python
+router.register(r'government-profiles', GovernmentProfileViewSet)
+```
+
+---
+
+# ✅ 2. Frontend (React) — Create Page
+
+Go to:
+
+```
+wetp/src/pages/
+```
+
+### 📄 Create: `GovernmentProfile.js`
+
+```javascript
+import React, { useState } from "react";
+import "./GovernmentProfile.css";
+
+function GovernmentProfile() {
+  const [profile, setProfile] = useState({
+    name: "",
+    date_of_birth: "",
+    adhaar_number: "",
+    current_residence: "",
+    occupational_status: ""
+  });
+
+  const handleChange = (e) => {
+    setProfile({
+      ...profile,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    fetch("http://127.0.0.1:8000/government-profiles/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(profile)
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        alert("Government Profile Saved!");
+        console.log(data);
+      });
+  };
+
+  return (
+    <div className="profile-container">
+      <h1>Government Profile Page</h1>
+
+      <form onSubmit={handleSubmit}>
+        <input name="name" placeholder="Name" onChange={handleChange} required />
+
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth" onChange={handleChange} required />
+
+        <input name="adhaar_number" placeholder="Adhaar Number" onChange={handleChange} required />
+
+        <input name="current_residence" placeholder="Current Place of Residence" onChange={handleChange} required />
+
+        <input name="occupational_status" placeholder="Occupational Status" onChange={handleChange} required />
+
+        <button type="submit">Save Profile</button>
+      </form>
+    </div>
+  );
+}
+
+export default GovernmentProfile;
+```
+
+---
+
+### 🎨 CSS: `GovernmentProfile.css`
+
+```css
+.profile-container {
+  width: 400px;
+  margin: auto;
+  padding: 20px;
+}
+
+form input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background-color: green;
+  color: white;
+  border: none;
+}
+```
+
+---
+
+# ✅ 3. Add Route
+
+Go to:
+
+```
+wetp/src/App.js
+```
+
+```javascript
+import GovernmentProfile from "./pages/GovernmentProfile";
+```
+
+Add:
+
+```javascript
+<Route path="/government-profile" element={<GovernmentProfile />} />
+```
+
+---
+

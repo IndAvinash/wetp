@@ -1,0 +1,222 @@
+# ✅ 1. Backend (Django) — Add Profile Fields
+
+Go to:
+
+```
+backend/accounts/models.py
+```
+
+### 🔧 Update your `Employee` model:
+
+```python
+from django.db import models
+
+class Employee(models.Model):
+    name = models.CharField(max_length=100)
+    category = models.CharField(max_length=100)
+    date_of_birth = models.DateField()
+    identification_number = models.CharField(max_length=50)
+    position = models.CharField(max_length=100)
+    email = models.EmailField()
+    contact_number = models.CharField(max_length=15)
+    year_of_recruitment = models.IntegerField()
+
+    def __str__(self):
+        return self.name
+```
+
+---
+
+### 🔧 Then run:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+---
+
+### 🔧 Update Serializer:
+
+Go to:
+
+```
+backend/accounts/serializers.py
+```
+
+```python
+from rest_framework import serializers
+from .models import Employee
+
+class EmployeeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Employee
+        fields = '__all__'
+```
+
+---
+
+### 🔧 Update Views (if needed):
+
+```
+backend/accounts/views.py
+```
+
+```python
+from rest_framework import viewsets
+from .models import Employee
+from .serializers import EmployeeSerializer
+
+class EmployeeViewSet(viewsets.ModelViewSet):
+    queryset = Employee.objects.all()
+    serializer_class = EmployeeSerializer
+```
+
+---
+
+### 🔧 Update URLs:
+
+```
+backend/accounts/urls.py
+```
+
+```python
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import EmployeeViewSet
+
+router = DefaultRouter()
+router.register(r'employees', EmployeeViewSet)
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
+```
+
+---
+
+# ✅ 2. Frontend (React) — Create Profile Page
+
+Go to:
+
+```
+wetp/src/pages/
+```
+
+### 📄 Create file: `WorkplaceProfile.js`
+
+```javascript
+import React, { useState } from "react";
+import "./WorkplaceProfile.css";
+
+function WorkplaceProfile() {
+  const [profile, setProfile] = useState({
+    name: "",
+    category: "",
+    date_of_birth: "",
+    identification_number: "",
+    position: "",
+    email: "",
+    contact_number: "",
+    year_of_recruitment: ""
+  });
+
+  const handleChange = (e) => {
+    setProfile({
+      ...profile,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    fetch("http://127.0.0.1:8000/employees/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(profile)
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        alert("Profile Saved Successfully!");
+        console.log(data);
+      });
+  };
+
+  return (
+    <div className="profile-container">
+      <h1>Workplace Profile Page</h1>
+
+      <form onSubmit={handleSubmit}>
+        <input name="name" placeholder="Name" onChange={handleChange} required />
+        <input name="category" placeholder="Category" onChange={handleChange} required />
+        
+        <label>Date of Birth</label>
+        <input type="date" name="date_of_birth" onChange={handleChange} required />
+
+        <input name="identification_number" placeholder="Identification Number" onChange={handleChange} required />
+        <input name="position" placeholder="Position" onChange={handleChange} required />
+        <input type="email" name="email" placeholder="Email ID" onChange={handleChange} required />
+        <input name="contact_number" placeholder="Contact Number" onChange={handleChange} required />
+        <input name="year_of_recruitment" placeholder="Year of Recruitment" onChange={handleChange} required />
+
+        <button type="submit">Save Profile</button>
+      </form>
+    </div>
+  );
+}
+
+export default WorkplaceProfile;
+```
+
+---
+
+### 🎨 Create CSS file: `WorkplaceProfile.css`
+
+```css
+.profile-container {
+  width: 400px;
+  margin: auto;
+  padding: 20px;
+}
+
+form input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+button {
+  padding: 10px;
+  width: 100%;
+  background-color: #007bff;
+  color: white;
+  border: none;
+}
+```
+
+---
+
+# ✅ 3. Add Route in React
+
+Go to:
+
+```
+wetp/src/App.js
+```
+
+```javascript
+import WorkplaceProfile from "./pages/WorkplaceProfile";
+```
+
+Add route:
+
+```javascript
+<Route path="/workplace-profile" element={<WorkplaceProfile />} />
+```
+
+---
+

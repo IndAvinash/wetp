@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Profile</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+    }
+
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      background: #111827;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #60a5fa;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .section {
+      background: white;
+      margin-bottom: 20px;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .team {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .member {
+      flex: 1 1 200px;
+      background: #e5e7eb;
+      padding: 15px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ABC Corporation</h1>
+  <p>Innovating the Future</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#team">Team</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <div class="section" id="about">
+    <h2>About Us</h2>
+    <p>ABC Corporation is a leading company focused on delivering innovative technology solutions. We strive to provide high-quality services to our clients worldwide.</p>
+  </div>
+
+  <div class="section" id="services">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Web Development</li>
+      <li>App Development</li>
+      <li>Cloud Solutions</li>
+      <li>Data Analytics</li>
+    </ul>
+  </div>
+
+  <div class="section" id="team">
+    <h2>Our Team</h2>
+    <div class="team">
+      <div class="member">
+        <h3>John Doe</h3>
+        <p>CEO</p>
+      </div>
+      <div class="member">
+        <h3>Jane Smith</h3>
+        <p>CTO</p>
+      </div>
+      <div class="member">
+        <h3>Mike Johnson</h3>
+        <p>Lead Developer</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: contact@abccorp.com</p>
+    <p>Phone: +123 456 7890</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 ABC Corporation. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
